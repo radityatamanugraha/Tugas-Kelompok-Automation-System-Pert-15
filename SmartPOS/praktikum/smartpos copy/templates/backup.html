@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  /* Palet selaras: Slate Navy gelap agak terang, adem di mata */
+  :root {
+    --pos-surface-dark: #1E3246;
+    --pos-surface-mid: #2B445E;
+    --pos-border-bold: #64748B;
+    --pos-border-strong: #475569;
+    --pos-border-row: #94A3B8;
+    --pos-border-col: #94A3B8;
+    --pos-text-main: #0F172A;
+    --pos-text-sub: #334155;
+
+    /* Warna tombol & aksen selaras (gelap sedikit terang) */
+    --btn-utama: #1F6E4A;
+    --btn-utama-hover: #18573B;
+    --btn-biru: #255B7C;
+    --btn-biru-hover: #1D4863;
+  }
+
+  .backup-banner {
+    background-color: var(--pos-surface-dark);
+    border: 2px solid #0F1D2B;
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: #F8FAFC;
+  }
+  .backup-banner p {
+    color: #E2E8F0;
+    font-weight: 500;
+  }
+
+  .backup-card {
+    background-color: #FFFFFF;
+    border: 2px solid var(--pos-border-strong);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .btn-backup-buat {
+    background-color: var(--btn-utama);
+    border: 2px solid #144A32;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 8px;
+  }
+  .btn-backup-buat:hover {
+    background-color: var(--btn-utama-hover);
+    color: #FFFFFF;
+  }
+
+  .btn-backup-download {
+    background-color: #EEF2F6;
+    border: 2px solid var(--btn-biru);
+    color: var(--btn-biru);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 4px 12px;
+    border-radius: 7px;
+  }
+  .btn-backup-download:hover {
+    background-color: var(--btn-biru);
+    color: #FFFFFF;
+  }
+
+  .backup-table thead th {
+    background-color: var(--pos-surface-dark);
+    color: #F8FAFC;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 13px 16px;
+    border-bottom: 2px solid #0F1D2B;
+    border-right: 2px solid rgba(255, 255, 255, 0.24);
+  }
+  .backup-table thead th:last-child {
+    border-right: none;
+  }
+  .backup-table tbody td {
+    padding: 13px 16px;
+    border-bottom: 2px solid var(--pos-border-row);
+    border-right: 2px solid var(--pos-border-col);
+    color: var(--pos-text-main);
+  }
+  .backup-table tbody td:last-child {
+    border-right: none;
+  }
+  .backup-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+</style>
+
+<div class="backup-banner d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Backup Database</h2>
+    <p class="mb-0">Salinan konsisten dibuat dengan SQLite Connection.backup().</p>
+  </div>
+  <form class="m-0" method="post" action="{{ url_for('backup_create') }}">
+    <button class="btn btn-backup-buat">
+      <i class="bi bi-database-add me-1"></i> Buat Backup Database
+    </button>
+  </form>
+</div>
+
+<div class="card backup-card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 backup-table">
+      <thead>
+        <tr>
+          <th>Nama File</th>
+          <th>Dibuat</th>
+          <th>Ukuran</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in files %}
+        <tr>
+          <td class="fw-bold" style="color: var(--btn-biru);">{{ f.name }}</td>
+          <td class="fw-medium" style="color: var(--pos-text-sub);">{{ f.stat().st_mtime|int }}</td>
+          <td class="fw-bold" style="color: var(--btn-utama);">{{ (f.stat().st_size/1024)|round(1) }} KB</td>
+          <td class="text-center">
+            <a class="btn btn-sm btn-backup-download" href="{{ url_for('backup_download', filename=f.name) }}">Download</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4" class="text-center py-4 fw-medium" style="color: var(--pos-text-sub);">Belum ada backup.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

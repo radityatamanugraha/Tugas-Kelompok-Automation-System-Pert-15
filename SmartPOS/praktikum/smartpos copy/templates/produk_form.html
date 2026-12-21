@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  /* Palet selaras: Slate Navy gelap agak terang, adem di mata */
+  :root {
+    --pos-surface-dark: #1E3246;
+    --pos-surface-mid: #2B445E;
+    --pos-border-bold: #64748B;
+    --pos-border-strong: #475569;
+    --pos-text-main: #0F172A;
+    --pos-text-sub: #334155;
+
+    /* Warna tombol & aksen selaras (gelap sedikit terang) */
+    --btn-utama: #1F6E4A;
+    --btn-utama-hover: #18573B;
+    --btn-biru: #255B7C;
+    --btn-indigo: #3B4D7A;
+    --btn-indigo-hover: #2E3D62;
+  }
+
+  .form-banner {
+    background-color: var(--pos-surface-dark);
+    border: 2px solid #0F1D2B;
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: #F8FAFC;
+  }
+  .form-banner p {
+    color: #E2E8F0;
+    font-weight: 500;
+  }
+
+  .form-card {
+    background-color: #FFFFFF;
+    border: 2px solid var(--pos-border-strong);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .form-card-header {
+    background-color: var(--pos-surface-dark);
+    border-bottom: 2px solid #0F1D2B;
+    color: #F8FAFC;
+    font-weight: 700;
+    padding: 13px 18px;
+  }
+
+  .form-control-pos,
+  .form-select-pos {
+    border: 2px solid var(--pos-border-strong) !important;
+    color: var(--pos-text-main) !important;
+    font-weight: 600;
+    padding: 9px 12px;
+    border-radius: 8px;
+  }
+  .form-select-pos {
+    background-color: #F8FAFC !important;
+    cursor: pointer;
+  }
+  .form-select-pos:hover {
+    background-color: #EEF2F6 !important;
+    border-color: var(--btn-biru) !important;
+  }
+  .form-control-pos:focus,
+  .form-select-pos:focus {
+    background-color: #FFFFFF !important;
+    border-color: var(--btn-biru) !important;
+    box-shadow: none;
+  }
+  .form-select-pos option {
+    background-color: #FFFFFF;
+    color: var(--pos-text-main);
+    font-weight: 600;
+    padding: 6px 10px;
+  }
+  .form-select-pos option:checked {
+    background-color: var(--btn-biru);
+    color: #FFFFFF;
+  }
+  .form-control-pos[readonly] {
+    background-color: #EEF2F6;
+    color: var(--pos-text-sub) !important;
+    border-color: var(--pos-border-strong) !important;
+  }
+
+  .btn-simpan-pos {
+    background-color: var(--btn-utama);
+    border: 2px solid #144A32;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 9px 20px;
+    border-radius: 8px;
+  }
+  .btn-simpan-pos:hover {
+    background-color: var(--btn-utama-hover);
+    color: #FFFFFF;
+  }
+
+  .btn-batal-pos {
+    background-color: var(--btn-indigo);
+    border: 2px solid #25314E;
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 8px;
+  }
+  .btn-batal-pos:hover {
+    background-color: var(--btn-indigo-hover);
+    color: #FFFFFF;
+  }
+</style>
+
+<div class="form-banner mb-4">
+  <h2 class="fw-bold mb-1">{{ 'Edit' if product else 'Tambah' }} Produk</h2>
+  <p class="mb-0">{{ 'Perbarui informasi kode, kategori, harga, atau stok produk.' if product else 'Isi data produk baru untuk ditambahkan ke katalog SmartPOS.' }}</p>
+</div>
+
+<div class="card form-card col-lg-8">
+  <div class="form-card-header">
+    <span>Formulir {{ 'Edit' if product else 'Tambah' }} Produk</span>
+  </div>
+  <div class="card-body p-4">
+    <form method="post">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label fw-bold" style="color: var(--pos-text-main);">Kode Produk</label>
+          <input name="kode_produk" autocomplete="off" class="form-control form-control-pos" required value="{{ product.kode_produk if product else '' }}" {% if product %}readonly{% endif %}>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-bold" style="color: var(--pos-text-main);">Nama Produk</label>
+          <input name="nama_produk" autocomplete="off" class="form-control form-control-pos" required value="{{ product.nama_produk if product else '' }}">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-bold" style="color: var(--pos-text-main);">Kategori</label>
+          <select name="kategori_id" class="form-select form-select-pos" aria-label="Pilih kategori" required>
+            <option value="">Pilih kategori</option>
+            {% for c in categories %}
+            <option value="{{ c.id }}" {% if product and product.kategori_id==c.id %}selected{% endif %}>{{ c.nama_kategori }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-bold" style="color: var(--pos-text-main);">Harga (Rupiah)</label>
+          <input name="harga" type="number" min="0" class="form-control form-control-pos" required value="{{ product.harga if product else '' }}">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-bold" style="color: var(--pos-text-main);">Stok</label>
+          <input name="stok" type="number" min="0" class="form-control form-control-pos" required value="{{ product.stok if product else '' }}">
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-3 mt-4 pt-2">
+        <button class="btn btn-simpan-pos">
+          <i class="bi bi-check2-circle me-1"></i> Simpan
+        </button>
+        <a class="btn btn-batal-pos" href="{{ url_for('produk') }}">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  /* Palet selaras: Slate Navy gelap agak terang, adem di mata */
+  :root {
+    --pos-surface-dark: #1E3246;
+    --pos-surface-mid: #2B445E;
+    --pos-border-bold: #64748B;
+    --pos-border-strong: #475569;
+    --pos-border-row: #94A3B8;
+    --pos-text-main: #0F172A;
+    --pos-text-sub: #334155;
+
+    /* Warna tombol & aksen selaras (gelap sedikit terang) */
+    --btn-transaksi: #1F6E4A;
+    --btn-transaksi-hover: #18573B;
+    --btn-produk: #255B7C;
+    --btn-produk-hover: #1D4863;
+    --btn-riwayat: #3B4D7A;
+    --btn-riwayat-hover: #2E3D62;
+    --badge-merah: #8B2635;
+  }
+
+  .pos-header {
+    background-color: var(--pos-surface-dark);
+    border: 2px solid #0F1D2B;
+    border-radius: 12px;
+    padding: 22px 26px;
+    color: #F8FAFC;
+  }
+  .pos-header p {
+    color: #E2E8F0;
+    font-weight: 500;
+  }
+
+  .btn-pos-transaksi {
+    background-color: var(--btn-transaksi);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+  }
+  .btn-pos-transaksi:hover {
+    background-color: var(--btn-transaksi-hover);
+    color: #FFFFFF;
+  }
+
+  .btn-pos-produk {
+    background-color: var(--btn-produk);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    color: #F8FAFC;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+  }
+  .btn-pos-produk:hover {
+    background-color: var(--btn-produk-hover);
+    color: #FFFFFF;
+  }
+
+  .btn-pos-riwayat {
+    background-color: var(--btn-riwayat);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    color: #F8FAFC;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+  }
+  .btn-pos-riwayat:hover {
+    background-color: var(--btn-riwayat-hover);
+    color: #FFFFFF;
+  }
+
+  .stat-card {
+    background-color: #FFFFFF;
+    border: 2px solid var(--pos-border-strong);
+    border-top: 4px solid var(--pos-surface-mid);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .stat-card.is-highlight {
+    border-top-color: var(--btn-transaksi);
+  }
+  .stat-label {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--pos-text-sub);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .stat-number {
+    color: var(--pos-text-main);
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+
+  .panel-box {
+    background-color: #FFFFFF;
+    border: 2px solid var(--pos-border-strong);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .panel-header-clean {
+    background-color: var(--pos-surface-dark);
+    border-bottom: 2px solid #0F1D2B;
+    color: #F8FAFC;
+    font-weight: 700;
+    padding: 13px 18px;
+  }
+  .panel-box .table > :not(caption) > * > * {
+    border-bottom: 2px solid var(--pos-border-row);
+    border-right: none;
+  }
+  .panel-box .table > tbody > tr:last-child > * {
+    border-bottom: none;
+  }
+
+  .tx-code-link {
+    color: var(--btn-produk);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .tx-code-link:hover {
+    color: var(--btn-produk-hover);
+    text-decoration: underline;
+  }
+
+  .badge-stok-menipis {
+    background-color: var(--badge-merah);
+    color: #FFFFFF;
+    border: 1.5px solid #631924;
+    font-weight: 700;
+  }
+  .badge-jumlah-selaras {
+    background-color: var(--btn-riwayat);
+    color: #FFFFFF;
+    border: 1.5px solid #25314E;
+    font-weight: 700;
+  }
+
+  .empty-state {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--pos-text-sub);
+    font-weight: 500;
+  }
+</style>
+
+<div class="pos-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Dashboard</h2>
+    <p class="mb-0">Ringkasan aktivitas SmartPOS hari ini.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-3">
+    <a class="btn btn-pos-transaksi" href="{{ url_for('kasir') }}">
+      <i class="bi bi-plus-lg me-1"></i> Transaksi Baru
+    </a>
+    <a class="btn btn-pos-produk" href="{{ url_for('produk') }}">
+      <i class="bi bi-box-seam me-1"></i> Kelola Produk
+    </a>
+    <a class="btn btn-pos-riwayat" href="{{ url_for('transaksi') }}">
+      <i class="bi bi-receipt me-1"></i> Riwayat
+    </a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat stat-card h-100">
+      <span class="stat-label">Total Jenis Produk</span>
+      <h3 class="stat-number">{{ stats.total_produk }}</h3>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat stat-card h-100">
+      <span class="stat-label">Total Stok Tersedia</span>
+      <h3 class="stat-number">{{ stats.total_stok }}</h3>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat stat-card h-100">
+      <span class="stat-label">Transaksi Hari Ini</span>
+      <h3 class="stat-number">{{ today_stats.jumlah }}</h3>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat stat-card is-highlight h-100">
+      <span class="stat-label">Pendapatan Hari Ini</span>
+      <h3 class="stat-number" style="color: var(--btn-transaksi);">{{ today_stats.pendapatan|rupiah }}</h3>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-5">
+    <div class="card panel-box">
+      <div class="panel-header-clean d-flex justify-content-between align-items-center gap-2">
+        <span>Stok Rendah (≤ 5)</span>
+        <span class="badge badge-stok-menipis px-2 py-1">{{ low_stock|length }}</span>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <tbody>
+              {% for p in low_stock %}
+              <tr>
+                <td class="ps-3 py-3">
+                  <div class="fw-bold" style="color: var(--pos-text-main);">{{ p.nama_produk }}</div>
+                  <small class="fw-medium" style="color: var(--pos-text-sub);">{{ p.nama_kategori }}</small>
+                </td>
+                <td class="pe-3 py-3 text-end">
+                  <span class="badge badge-stok-menipis px-2 py-1">
+                    {% if p.stok|int == 0 %}Habis (0){% else %}Sisa {{ p.stok }}{% endif %}
+                  </span>
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td class="empty-state">
+                  <div class="fw-bold" style="color: var(--pos-text-main);">Semua stok aman.</div>
+                  <small class="d-block mt-1">Tidak ada produk dengan stok ≤ 5.</small>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card panel-box">
+      <div class="panel-header-clean d-flex justify-content-between align-items-center gap-2">
+        <span>Transaksi Terakhir</span>
+        <span class="badge badge-jumlah-selaras px-2 py-1">{{ latest|length }}</span>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <tbody>
+              {% for t in latest %}
+              <tr>
+                <td class="ps-3 py-3">
+                  <a class="tx-code-link" href="{{ url_for('transaksi_detail', transaction_id=t.id) }}">
+                    {{ t.kode_transaksi }}
+                  </a>
+                  <small class="d-block fw-medium" style="color: var(--pos-text-sub);">{{ t.tanggal_transaksi }}</small>
+                </td>
+                <td class="pe-3 py-3 text-end fw-bold" style="color: var(--btn-transaksi);">
+                  {{ t.total_harga|rupiah }}
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td class="empty-state">
+                  <div class="fw-bold" style="color: var(--pos-text-main);">Belum ada transaksi.</div>
+                  <small class="d-block mt-1">Klik tombol Transaksi Baru untuk memulai penjualan.</small>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

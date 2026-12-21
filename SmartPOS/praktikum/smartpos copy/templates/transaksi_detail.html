@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  /* Palet selaras: Slate Navy gelap agak terang, adem di mata */
+  :root {
+    --pos-surface-dark: #1E3246;
+    --pos-surface-mid: #2B445E;
+    --pos-border-bold: #64748B;
+    --pos-border-strong: #475569;
+    --pos-border-row: #94A3B8;
+    --pos-border-col: #94A3B8;
+    --pos-text-main: #0F172A;
+    --pos-text-sub: #334155;
+
+    /* Warna tombol & aksen selaras (gelap sedikit terang) */
+    --btn-utama: #1F6E4A;
+    --btn-biru: #255B7C;
+    --btn-indigo: #3B4D7A;
+    --btn-indigo-hover: #2E3D62;
+  }
+
+  .detail-banner {
+    background-color: var(--pos-surface-dark);
+    border: 2px solid #0F1D2B;
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: #F8FAFC;
+  }
+  .detail-banner p {
+    color: #E2E8F0;
+    font-weight: 500;
+  }
+
+  .btn-cetak-struk {
+    background-color: var(--btn-indigo);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 8px;
+  }
+  .btn-cetak-struk:hover {
+    background-color: var(--btn-indigo-hover);
+    color: #FFFFFF;
+  }
+
+  .receipt-card {
+    background-color: #FFFFFF;
+    border: 2px solid var(--pos-border-strong);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .receipt-meta-box {
+    background-color: #F8FAFC;
+    border: 2px solid var(--pos-border-row);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+
+  .detail-table thead th {
+    background-color: var(--pos-surface-dark);
+    color: #F8FAFC;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 12px 16px;
+    border-bottom: 2px solid #0F1D2B;
+    border-right: 2px solid rgba(255, 255, 255, 0.24);
+  }
+  .detail-table thead th:last-child {
+    border-right: none;
+  }
+  .detail-table tbody td {
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--pos-border-row);
+    border-right: 2px solid var(--pos-border-col);
+    color: var(--pos-text-main);
+  }
+  .detail-table tbody td:last-child {
+    border-right: none;
+  }
+  .detail-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .receipt-summary-box {
+    background-color: #F8FAFC;
+    border: 2px solid var(--pos-border-strong);
+    border-radius: 10px;
+    padding: 14px 18px;
+    min-width: 260px;
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    .receipt-card,
+    .receipt-meta-box,
+    .receipt-summary-box {
+      border-color: #0F172A !important;
+    }
+  }
+</style>
+
+<div class="detail-banner d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 no-print">
+  <div>
+    <h2 class="fw-bold mb-1">Detail Transaksi</h2>
+    <p class="mb-0">Rincian item, harga satuan, dan pembayaran transaksi.</p>
+  </div>
+  <button class="btn btn-cetak-struk" onclick="window.print()">
+    <i class="bi bi-printer me-1"></i> Cetak Struk
+  </button>
+</div>
+
+<div class="card receipt-card col-lg-8">
+  <div class="card-body p-4">
+    <div class="receipt-meta-box d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <div class="fw-bold fs-6" style="color: var(--btn-biru);">{{ transaction.kode_transaksi }}</div>
+        <small class="fw-medium" style="color: var(--pos-text-sub);">{{ transaction.tanggal_transaksi }}</small>
+      </div>
+      <div class="text-md-end">
+        <span class="fw-bold" style="color: var(--pos-surface-dark);">SmartPOS</span>
+      </div>
+    </div>
+
+    <div class="table-responsive mb-4">
+      <table class="table align-middle mb-0 detail-table" style="border: 2px solid var(--pos-border-strong);">
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Harga</th>
+            <th>Jumlah</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in details %}
+          <tr>
+            <td class="text-start">
+              <span class="fw-bold">{{ d.nama_produk }}</span>
+              <small class="d-block fw-medium" style="color: var(--pos-text-sub);">{{ d.kode_produk }}</small>
+            </td>
+            <td class="text-start fw-semibold">{{ d.harga_satuan|rupiah }}</td>
+            <td class="text-center fw-bold">{{ d.jumlah }}</td>
+            <td class="text-start fw-bold" style="color: var(--btn-utama);">{{ d.subtotal|rupiah }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-end">
+      <div class="receipt-summary-box text-end">
+        <div class="d-flex justify-content-between gap-4 mb-2">
+          <span class="fw-bold" style="color: var(--pos-text-main);">Total:</span>
+          <span class="fw-bold" style="color: var(--btn-utama);">{{ transaction.total_harga|rupiah }}</span>
+        </div>
+        <div class="d-flex justify-content-between gap-4 mb-2">
+          <span class="fw-semibold" style="color: var(--pos-text-sub);">Bayar:</span>
+          <span class="fw-semibold" style="color: var(--pos-text-main);">{{ transaction.jumlah_bayar|rupiah }}</span>
+        </div>
+        <div class="d-flex justify-content-between gap-4 pt-2" style="border-top: 2px solid var(--pos-border-row);">
+          <span class="fw-bold" style="color: var(--pos-text-main);">Kembalian:</span>
+          <span class="fw-bold" style="color: var(--btn-indigo);">{{ transaction.kembalian|rupiah }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

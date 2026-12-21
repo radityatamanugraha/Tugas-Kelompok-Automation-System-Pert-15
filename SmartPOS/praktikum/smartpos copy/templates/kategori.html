@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  /* Palet selaras: Slate Navy gelap agak terang, adem di mata */
+  :root {
+    --pos-surface-dark: #1E3246;
+    --pos-surface-mid: #2B445E;
+    --pos-border-bold: #64748B;
+    --pos-border-strong: #475569;
+    --pos-border-row: #94A3B8;
+    --pos-border-col: #94A3B8;
+    --pos-text-main: #0F172A;
+    --pos-text-sub: #334155;
+
+    /* Warna tombol & aksen selaras (gelap sedikit terang) */
+    --btn-utama: #1F6E4A;
+    --btn-utama-hover: #18573B;
+    --btn-biru: #255B7C;
+    --btn-biru-hover: #1D4863;
+    --btn-indigo: #3B4D7A;
+    --btn-indigo-hover: #2E3D62;
+    --badge-merah: #8B2635;
+  }
+
+  .kategori-banner {
+    background-color: var(--pos-surface-dark);
+    border: 2px solid #0F1D2B;
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: #F8FAFC;
+  }
+  .kategori-banner p {
+    color: #E2E8F0;
+    font-weight: 500;
+  }
+
+  .kategori-card {
+    background-color: #FFFFFF;
+    border: 2px solid var(--pos-border-strong);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .kategori-card-header {
+    background-color: var(--pos-surface-dark);
+    border-bottom: 2px solid #0F1D2B;
+    color: #F8FAFC;
+    font-weight: 700;
+    text-align: center;
+    padding: 13px 18px;
+  }
+
+  .kategori-input {
+    border: 2px solid var(--pos-border-strong) !important;
+    color: var(--pos-text-main) !important;
+    font-weight: 600;
+  }
+  .kategori-input:focus {
+    border-color: var(--btn-biru) !important;
+    box-shadow: none;
+  }
+
+  .btn-kategori-tambah {
+    background-color: var(--btn-utama);
+    border: 2px solid #144A32;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 8px;
+  }
+  .btn-kategori-tambah:hover {
+    background-color: var(--btn-utama-hover);
+    color: #FFFFFF;
+  }
+
+  .btn-kategori-simpan {
+    background-color: #EEF2F6;
+    border: 2px solid var(--btn-biru);
+    color: var(--btn-biru);
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+  }
+  .btn-kategori-simpan:hover {
+    background-color: var(--btn-biru);
+    color: #FFFFFF;
+  }
+
+  .btn-kategori-hapus {
+    background-color: #FDF2F4;
+    border: 2px solid var(--badge-merah);
+    color: var(--badge-merah);
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+  }
+  .btn-kategori-hapus:hover {
+    background-color: var(--badge-merah);
+    color: #FFFFFF;
+  }
+
+  .kategori-table thead th {
+    background-color: var(--pos-surface-dark);
+    color: #F8FAFC;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 13px 16px;
+    border-bottom: 2px solid #0F1D2B;
+    border-right: 2px solid rgba(255, 255, 255, 0.24);
+  }
+  .kategori-table thead th:last-child {
+    border-right: none;
+  }
+  .kategori-table tbody td {
+    padding: 13px 16px;
+    border-bottom: 2px solid var(--pos-border-row);
+    border-right: 2px solid var(--pos-border-col);
+    color: var(--pos-text-main);
+  }
+  .kategori-table tbody td:last-child {
+    border-right: none;
+  }
+  .kategori-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .badge-jumlah-kategori {
+    background-color: var(--pos-surface-mid);
+    color: #FFFFFF;
+    border: 2px solid var(--pos-surface-dark);
+    font-weight: 700;
+  }
+</style>
+
+<div class="kategori-banner mb-4">
+  <h2 class="fw-bold mb-1">Kategori</h2>
+  <p class="mb-0">Kelompokkan produk berdasarkan kategori agar katalog lebih terstruktur.</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card kategori-card">
+      <div class="kategori-card-header">
+        <span>Tambah Kategori</span>
+      </div>
+      <div class="card-body p-3 p-md-4">
+        <form method="post" action="{{ url_for('kategori_tambah') }}" autocomplete="off">
+          <label class="form-label fw-bold" style="color: var(--pos-text-main);">Nama Kategori</label>
+          <input name="nama_kategori" autocomplete="off" class="form-control kategori-input mb-3" placeholder="Nama kategori" required>
+          <button class="btn btn-kategori-tambah w-100">
+            <i class="bi bi-plus-lg me-1"></i> Tambah
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card kategori-card">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 kategori-table">
+          <thead>
+            <tr>
+              <th>Nama Kategori</th>
+              <th>Jumlah Produk</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in categories %}
+            <tr>
+              <td>
+                <form class="d-flex gap-2" method="post" action="{{ url_for('kategori_edit', category_id=c.id) }}" autocomplete="off">
+                  <input name="nama_kategori" autocomplete="off" class="form-control form-control-sm kategori-input" value="{{ c.nama_kategori }}" required>
+                  <button class="btn btn-sm btn-kategori-simpan">Simpan</button>
+                </form>
+              </td>
+              <td class="text-center">
+                <span class="badge badge-jumlah-kategori px-2 py-1">{{ c.jumlah_produk }}</span>
+              </td>
+              <td class="text-center">
+                <form class="d-inline m-0" method="post" action="{{ url_for('kategori_hapus', category_id=c.id) }}" onsubmit="return confirm('Hapus kategori ini?')">
+                  <button class="btn btn-sm btn-kategori-hapus">Hapus</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="3" class="text-center py-4 fw-medium" style="color: var(--pos-text-sub);">Belum ada kategori.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
