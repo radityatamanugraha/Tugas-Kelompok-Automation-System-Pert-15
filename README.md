@@ -1,4 +1,4 @@
-# Tugas Kelompok SmartPos Aplikasi Kasir & Manajemen Produk (Flask + SQLite)
+# Tugas Kelompok SmartPos Aplikasi Kasir & Manajemen Produk <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" width="50" align="absmiddle"> <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" width="50" align="absmiddle">
 
 |Nama|NIM|Kelas|Mata Kuliah|
 |----|---|-----|------|
