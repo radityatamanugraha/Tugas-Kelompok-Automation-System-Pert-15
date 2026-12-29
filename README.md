@@ -29,8 +29,9 @@
 ![gambar](Screenshot-Website-Project-Automation-System-Pert-15/ss1-automation-system-pert-15.png)
 
 ### Penjelasan :
+```
 Halaman utama ini berfungsi sebagai ringkasan kondisi toko secara real-time setelah server lokal aktif. Di bagian atas ada tombol pintas untuk langsung memulai transaksi baru, mengelola produk, atau membuka riwayat. Empat kartu metrik merangkum jumlah jenis produk, total stok tersedia, transaksi hari ini, dan pendapatan hari ini. Di bagian bawah, panel Stok Rendah (<= 5) membantu kasir/admin melihat barang yang hampir habis beserta kategorinya, sedangkan panel Transaksi Terakhir menampilkan transaksi terbaru dengan tinggi kotak yang dijaga proporsional agar tidak memanjang kosong.
-
+```
 ---
 
 ## • Tampilan Kasir SmartPOS
@@ -38,8 +39,9 @@ Halaman utama ini berfungsi sebagai ringkasan kondisi toko secara real-time sete
 ![gambar](Screenshot-Website-Project-Automation-System-Pert-15/ss2-automation-system-pert-15.png)
 
 ### Penjelasan :
+```
 Halaman transaksi dua kolom yang dirancang untuk mempercepat proses kasir. Kolom kiri menampilkan katalog produk dengan kotak pencarian serta indikator angka stok pada ikon keranjang (warna merah menandakan stok menipis). Kolom kanan berfungsi sebagai keranjang belanja yang menghitung total item, total harga Rupiah, dan kembalian secara otomatis, menyediakan tombol Kosongkan, menerima input Jumlah Bayar, serta mengirim data checkout ke backend untuk divalidasi ulang sebelum stok dipotong.
-
+```
 ---
 
 ## • Tampilan Produk SmartPOS
@@ -47,8 +49,9 @@ Halaman transaksi dua kolom yang dirancang untuk mempercepat proses kasir. Kolom
 ![gambar](Screenshot-Website-Project-Automation-System-Pert-15/ss3-automation-system-pert-15.png)
 
 ### Penjelasan :
+```
 Halaman pengelolaan master barang (CRUD) yang mendukung tambah produk baru, pencarian berdasarkan kode atau nama, filter kategori, pengurutan (default berdasarkan kode produk), serta centang Stok rendah. Tabel menampilkan kode, nama, kategori, harga dalam Rupiah, indikator stok, dan tombol Edit/Hapus. Validasi kode unik mencegah duplikasi barang saat data disimpan.
-
+```
 ---
 
 ## • Tampilan Kategori SmartPOS
@@ -56,8 +59,9 @@ Halaman pengelolaan master barang (CRUD) yang mendukung tambah produk baru, penc
 ![gambar](Screenshot-Website-Project-Automation-System-Pert-15/ss4-automation-system-pert-15.png)
 
 ### Penjelasan :
+```
 Halaman ini dipakai untuk mengelompokkan katalog agar lebih terstruktur. Pengguna dapat menambahkan kategori baru lewat form di sisi kiri (dengan autocomplete dimatikan agar tidak mengganggu input), lalu mengubah nama kategori langsung di tabel, melihat jumlah produk yang terhubung, atau menghapus kategori yang tidak dipakai.
-
+```
 ---
 
 ## • Tampilan Riwayat Transaksi SmartPOS
@@ -65,8 +69,9 @@ Halaman ini dipakai untuk mengelompokkan katalog agar lebih terstruktur. Penggun
 ![gambar](Screenshot-Website-Project-Automation-System-Pert-15/ss5-automation-system-pert-15.png)
 
 ### Penjelasan :
+```
 Halaman rekap penjualan untuk menelusuri transaksi berdasarkan kode transaksi maupun rentang tanggal, lengkap dengan tombol Export Excel untuk kebutuhan laporan. Setiap baris menampilkan kode, waktu transaksi, total, nominal bayar, dan kembalian. Tombol Detail dipakai untuk melihat rincian item (snapshot nama dan harga saat transaksi), sedangkan tombol Hapus menghapus detail transaksi terlebih dahulu sebelum transaksi utama agar relasi database tetap aman.
-
+```
 ---
 
 ## • Tampilan Backup Database SmartPOS
@@ -74,6 +79,7 @@ Halaman rekap penjualan untuk menelusuri transaksi berdasarkan kode transaksi ma
 ![gambar](Screenshot-Website-Project-Automation-System-Pert-15/ss6-automation-system-pert-15.png)
 
 ### Penjelasan :
+```
 Halaman pencadangan data yang membuat salinan konsisten file SQLite menggunakan SQLite Connection.backup(), sehingga lebih aman dibanding menyalin file database aktif secara mentah. Daftar backup menampilkan nama file ber-timestamp, informasi waktu pembuatan, ukuran file, dan tombol Download untuk mengunduh arsip cadangan.
-
+```
 ---
