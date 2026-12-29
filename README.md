@@ -13,3 +13,52 @@
 4. Siapkan database dan data contoh awal (aman dijalankan ulang): python init_db.py
 5. Nyalakan server aplikasinya: python app.py
 6. Buka browser (Chrome/Edge) lalu masuk ke: http://127.0.0.1:5000
+
+##  • Tampilan Dashboard SmartPOS
+
+![gambar](ss1-automation-system-pert-15.png)
+
+---
+
+### Penjelasan :
+Gambar di atas menampilkan halaman utama Dashboard SmartPOS dengan tombol pintas transaksi/produk/riwayat, ringkasan statistik (total jenis produk, total stok, transaksi hari ini, pendapatan hari ini), daftar stok rendah (<= 5), dan panel transaksi terakhir.
+##  • Tampilan Kasir SmartPOS
+
+![gambar](ss2-automation-system-pert-15.png)
+
+---
+
+### Penjelasan :
+Gambar di atas menampilkan halaman Kasir dua kolom untuk memilih dan mencari produk, melihat indikator stok pada ikon keranjang, mengatur keranjang, menghitung total serta kembalian, memasukkan jumlah bayar, dan menyimpan transaksi.
+##  • Tampilan Produk SmartPOS
+
+![gambar](ss3-automation-system-pert-15.png)
+
+---
+
+### Penjelasan :
+Gambar di atas menampilkan halaman manajemen Produk dengan fitur tambah produk, pencarian kode/nama, filter kategori, pengurutan kode, centang stok rendah, serta tabel harga Rupiah, badge stok, dan tombol edit/hapus.
+##  • Tampilan Kategori SmartPOS
+
+![gambar](ss4-automation-system-pert-15.png)
+
+---
+
+### Penjelasan :
+Gambar di atas menampilkan halaman Kategori untuk menambah kategori baru serta mengelola daftar kategori yang ada (edit nama langsung, lihat jumlah produk, dan hapus kategori).
+##  • Tampilan Riwayat Transaksi SmartPOS
+
+![gambar](ss5-automation-system-pert-15.png)
+
+---
+
+### Penjelasan :
+Gambar di atas menampilkan halaman Riwayat Transaksi dengan fitur ekspor Excel, pencarian kode transaksi, filter tanggal, serta tabel transaksi lengkap dengan tombol detail dan hapus.
+##  • Tampilan Backup Database SmartPOS
+
+![gambar](ss6-automation-system-pert-15.png)
+
+---
+
+### Penjelasan :
+Gambar di atas menampilkan halaman Backup Database untuk membuat salinan konsisten menggunakan SQLite Connection.backup() serta melihat daftar file backup beserta ukuran dan tombol unduh.
